@@ -1,0 +1,72 @@
+
+<html >
+<head>
+   
+    <title>JavaScript Events</title>
+    <script>
+        function handleClick() {
+            alert("Button Clicked!");
+        }
+
+        function handleContextMenu(event) {
+            event.preventDefault();
+            alert("Right-click Disabled!");
+        }
+
+        function handleMouseOver() {
+            console.log("Mouse Over Input");
+        }
+
+        function handleMouseOut() {
+            console.log("Mouse Left Input");
+        }
+
+        function handleKeyDown(event) {
+            console.log("Key Pressed: " + event.key);
+        }
+
+        function handleFocus() {
+            console.log("Input Focused");
+        }
+
+        function handleChange(event) {
+            console.log("Input Changed: " + event.target.value);
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert("Form Submitted!");
+        }
+
+        window.onload = function() {
+            console.log("Page Loaded!");
+        };
+    </script>
+</head>
+<body>
+
+    <h2>JavaScript Events Demo</h2>
+
+    <form onsubmit="handleSubmit(event)">
+        <input type="text" 
+               onfocus="handleFocus()" 
+               onchange="handleChange(event)" 
+               onmouseover="handleMouseOver()" 
+               onmouseout="handleMouseOut()" 
+               onkeydown="handleKeyDown(event)">
+        <br><br>
+
+        <button type="button" 
+                onclick="handleClick()" 
+                oncontextmenu="handleContextMenu(event)">
+            Click Me
+        </button>
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+</body>
+</html>
+
+
